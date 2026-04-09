@@ -1,0 +1,296 @@
+/* ══════════════════════════════════════════════
+   Paper Doll Inventory — paper-doll.css
+══════════════════════════════════════════════ */
+
+/* ── Toggle button ── */
+.paper-doll-toggle {
+  font-size: 11px;
+  padding: 2px 8px;
+  margin-left: 8px;
+  border-radius: 4px;
+  border: 1px solid #7a7971;
+  background: #3d3d35;
+  color: #c9c7b8;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.paper-doll-toggle.active {
+  background: #4a6741;
+  border-color: #6b9e60;
+  color: #d8f0d4;
+}
+.paper-doll-toggle:hover {
+  background: #555548;
+}
+
+/* ── Root container ── */
+.paper-doll-root {
+  width: 100%;
+  height: 100%;
+}
+
+.paper-doll-container {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  width: 100%;
+  min-height: 480px;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+/* ══ MANNEQUIN PANEL ══ */
+.paper-doll-mannequin {
+  position: relative;
+  flex: 0 0 320px;
+  min-height: 480px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #5a5a4a;
+
+  /* Character portrait as background */
+  background-image: var(--portrait-url);
+  background-size: cover;
+  background-position: center top;
+}
+
+/* Dark scrim so slots are readable */
+.paper-doll-mannequin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+}
+
+/* ── Slot grid ── */
+.paper-doll-slots {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  grid-template-rows: repeat(8, 56px);
+  grid-template-areas:
+    ".          head       ."
+    "shoulders  neck       ."
+    "shoulders  chest      ."
+    "hands      chest      ."
+    "ring1      waist      ring2"
+    ".          legs       ."
+    ".          feet       ."
+    "mainhand   .          offhand";
+  padding: 8px;
+  gap: 4px;
+  align-content: start;
+}
+
+/* ══ INDIVIDUAL SLOT ══ */
+.pd-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border: 1px solid rgba(180,160,100,0.4);
+  background: rgba(20,18,14,0.55);
+  cursor: default;
+  overflow: hidden;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.pd-slot.empty {
+  opacity: 0.7;
+}
+
+.pd-slot.has-item {
+  border-color: rgba(200,180,120,0.7);
+  background: rgba(30,26,18,0.75);
+  cursor: grab;
+}
+
+.pd-slot.drag-over {
+  border-color: #a0d080;
+  background: rgba(80,120,60,0.4);
+}
+
+/* Slot images */
+.pd-slot-img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.pd-slot-placeholder {
+  opacity: 0.25;
+  filter: grayscale(100%);
+}
+
+.pd-slot-label {
+  font-size: 9px;
+  color: rgba(200,190,160,0.6);
+  text-align: center;
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+.pd-slot-name {
+  font-size: 8px;
+  color: #d8c89a;
+  text-align: center;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+  padding: 0 2px;
+  margin-top: 1px;
+}
+
+/* Unequip button */
+.pd-unequip-btn {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 14px;
+  height: 14px;
+  font-size: 9px;
+  line-height: 1;
+  border: none;
+  border-radius: 3px;
+  background: rgba(160,50,50,0.7);
+  color: #ffd;
+  cursor: pointer;
+  padding: 0;
+  display: none;
+}
+
+.pd-slot.has-item:hover .pd-unequip-btn {
+  display: block;
+}
+
+/* ── Durability bar ── */
+.pd-durability-bar-wrap {
+  width: 90%;
+  height: 4px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 2px;
+  margin-top: 2px;
+  overflow: hidden;
+}
+
+.pd-durability-bar-wrap.mini {
+  width: 100%;
+  height: 4px;
+  margin-top: 3px;
+}
+
+.pd-durability-bar {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s, background 0.3s;
+}
+
+/* ══ UNEQUIPPED INVENTORY PANEL ══ */
+.paper-doll-unequipped {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  max-height: 480px;
+}
+
+.pd-section-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: #c9b87a;
+  border-bottom: 1px solid #5a5040;
+  padding-bottom: 4px;
+  margin: 0 0 4px;
+}
+
+.pd-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pd-empty {
+  font-size: 12px;
+  color: #888;
+  text-align: center;
+  padding: 16px 0;
+}
+
+/* Inventory item row */
+.pd-inv-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid #3a3830;
+  background: rgba(30,28,20,0.5);
+  cursor: grab;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.pd-inv-item:hover {
+  background: rgba(60,55,35,0.6);
+  border-color: #6a6050;
+}
+
+.pd-inv-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.pd-inv-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pd-inv-name {
+  font-size: 12px;
+  color: #d8c89a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pd-inv-slots {
+  font-size: 10px;
+  color: #888;
+}
+
+.pd-open-item {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 4px;
+  opacity: 0.5;
+  transition: opacity 0.1s;
+}
+.pd-open-item:hover {
+  opacity: 1;
+}
+
+/* ══ Responsive: narrow sheets ══ */
+@media (max-width: 560px) {
+  .paper-doll-container {
+    flex-direction: column;
+  }
+  .paper-doll-mannequin {
+    flex: 0 0 auto;
+    min-height: 340px;
+  }
+}

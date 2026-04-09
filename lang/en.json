@@ -1,0 +1,7 @@
+{
+  "PAPERDOLL.ToggleOn": "Paper Doll: ON",
+  "PAPERDOLL.ToggleOff": "Paper Doll: OFF",
+  "PAPERDOLL.NoItems": "No items in inventory.",
+  "PAPERDOLL.SettingDefault": "Enable Paper Doll by default",
+  "PAPERDOLL.SettingDefaultHint": "When enabled, new characters will start with the Paper Doll tab active."
+}
